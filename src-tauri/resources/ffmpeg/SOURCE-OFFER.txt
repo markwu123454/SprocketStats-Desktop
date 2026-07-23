@@ -1,0 +1,70 @@
+FFmpeg — License and Corresponding Source
+=========================================
+
+This application bundles the FFmpeg command-line tool (`ffmpeg`) and invokes it
+as a separate process. FFmpeg is NOT part of, and NOT statically or dynamically
+linked into, this application's own code. It is redistributed here unmodified.
+
+License
+-------
+This FFmpeg build is licensed under the GNU General Public License, version 3
+(GPL v3). The full license text is in LICENSE.txt in this folder.
+
+It was configured WITH --enable-gpl (to include the libx264 H.264 encoder and
+the libx265 H.265/HEVC encoder) and WITHOUT --enable-nonfree, so it is
+redistributable under the GPL. Because this binary is licensed under the GPL,
+its complete corresponding source code is made available (see below), and every
+recipient is free to use, modify, and redistribute this ffmpeg binary under the
+terms of the GPL.
+
+Exact version
+-------------
+  FFmpeg version : N-125551-ga09be9b91e-20260712
+  Git commit     : a09be9b91e
+  Build          : win64 GPL static build produced by the BtbN/FFmpeg-Builds
+                   project (https://github.com/BtbN/FFmpeg-Builds), pinned to
+                   release tag: autobuild-2026-07-12-13-16
+                   asset: ffmpeg-N-125551-ga09be9b91e-win64-gpl.zip
+  Includes       : libx264 (H.264 encoder) and libx265 (H.265/HEVC encoder),
+                   both licensed under the GPL.
+
+Corresponding source
+--------------------
+The complete corresponding source code for this FFmpeg build is available at:
+
+  1. FFmpeg source, at the exact commit above:
+       https://github.com/FFmpeg/FFmpeg/tree/a09be9b91e
+       (git clone https://github.com/FFmpeg/FFmpeg.git && git checkout a09be9b91e)
+
+  2. x264 encoder source:
+       https://code.videolan.org/videolan/x264
+
+  3. x265 encoder source:
+       https://bitbucket.org/multicoreware/x265_git
+
+  4. The build scripts / configuration used to produce this binary:
+       https://github.com/BtbN/FFmpeg-Builds
+
+  5. The exact pre-built binary distributed with this application:
+       https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-07-12-13-16/ffmpeg-N-125551-ga09be9b91e-win64-gpl.zip
+
+Written offer
+-------------
+For a period of at least three years, the distributor of this application will,
+on request, provide a copy of the complete corresponding source code for the
+FFmpeg version above (including libx264 and libx265), on a physical medium, for
+no more than the cost of physically performing the distribution.
+Contact: me@markwu.org
+
+Patent notice
+-------------
+H.264/AVC and H.265/HEVC are covered by patents administered through licensing
+pools (e.g. MPEG LA / Access Advance / Via LA). Distributing an H.264 or H.265
+encoder may carry patent-licensing obligations that are SEPARATE from, and not
+granted by, the GPL copyright license above. Seek legal advice before commercial
+distribution.
+
+Nothing in this notice affects the license of this application's own code, which
+is licensed separately (e.g. under PolyForm Shield or a proprietary license).
+The GPL applies only to the separate ffmpeg binary, which is invoked as an
+independent process and is not linked into this application.

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Kiosk mode — suppress accessibility / native browser affordances. */
+* {
+  outline: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+:focus,
+:focus-visible {
+  outline: none !important;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  touch-action: manipulation; /* disable double-tap zoom */
+  cursor: default;
+}
+
+img,
+a {
+  -webkit-user-drag: none;
+}
