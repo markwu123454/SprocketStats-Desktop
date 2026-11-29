@@ -1,10 +1,7 @@
 mod camera;
 mod data;
 
-use camera::{
-    clip_end, clip_start, ffmpeg_version, get_preview, list_cameras, start_capture, stop_capture,
-    Recorder,
-};
+use camera::{clip_end, clip_start, ffmpeg_version, get_preview, list_cameras, start_capture, stop_capture, };
 use data::{event_key, list_entries, save_entry};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -12,7 +9,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_shell::init())
-        .manage(Recorder::default())
+        .manage(camera::Recorder::default())
         .invoke_handler(tauri::generate_handler![
             ffmpeg_version,
             list_cameras,
@@ -29,7 +26,7 @@ pub fn run() {
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {
                 use tauri::Manager;
-                camera::shutdown(window.state::<Recorder>().inner());
+                camera::shutdown(window.state::<camera::Recorder>().inner());
             }
         })
         .run(tauri::generate_context!())

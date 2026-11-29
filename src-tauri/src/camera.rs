@@ -74,7 +74,10 @@ fn ff_path(p: &Path) -> String {
 /// The one place a short-lived ffmpeg command is run to completion. Every caller
 /// — the Login canary, device enumeration, clip concat — goes through here, so if
 /// one works they all do (same binary, same resolution, same permissions).
-async fn run_ffmpeg(app: &AppHandle, args: &[&str]) -> Result<tauri_plugin_shell::process::Output, String> {
+async fn run_ffmpeg(
+    app: &AppHandle,
+    args: &[&str],
+) -> Result<tauri_plugin_shell::process::Output, String> {
     app.shell()
         .sidecar(SIDECAR)
         .map_err(|e| format!("locate ffmpeg sidecar: {e}"))?
@@ -102,7 +105,15 @@ pub async fn list_cameras(app: AppHandle) -> Result<Vec<String>, String> {
     // `-list_devices` prints to stderr and exits non-zero; that's expected.
     let out = run_ffmpeg(
         &app,
-        &["-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"],
+        &[
+            "-hide_banner",
+            "-list_devices",
+            "true",
+            "-f",
+            "dshow",
+            "-i",
+            "dummy",
+        ],
     )
     .await?;
 
@@ -149,15 +160,24 @@ fn first_quoted(s: &str) -> Option<String> {
 fn input_candidates(device: &str) -> Vec<Vec<String>> {
     let dev = format!("video={device}");
     let base = |extra: &[&str]| -> Vec<String> {
-        let mut v: Vec<String> =
-            ["-f", "dshow", "-rtbufsize", "512M"].into_iter().map(String::from).collect();
+        let mut v: Vec<String> = ["-f", "dshow", "-rtbufsize", "512M"]
+            .into_iter()
+            .map(String::from)
+            .collect();
         v.extend(extra.iter().map(|s| s.to_string()));
         v.push("-i".into());
         v.push(dev.clone());
         v
     };
     vec![
-        base(&["-vcodec", "mjpeg", "-framerate", "30", "-video_size", "1920x1080"]),
+        base(&[
+            "-vcodec",
+            "mjpeg",
+            "-framerate",
+            "30",
+            "-video_size",
+            "1920x1080",
+        ]),
         base(&["-vcodec", "mjpeg"]),
         base(&[]),
     ]
@@ -180,18 +200,41 @@ fn record_args(
     args.extend(input.iter().cloned());
     args.extend(
         [
-            "-map", "0:v", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
-            "-pix_fmt", "yuv420p", "-g", "15", "-force_key_frames", "expr:gte(t,n_forced*0.5)",
-            "-f", "tee",
+            "-map",
+            "0:v",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-tune",
+            "zerolatency",
+            "-pix_fmt",
+            "yuv420p",
+            "-g",
+            "15",
+            "-force_key_frames",
+            "expr:gte(t,n_forced*0.5)",
+            "-f",
+            "tee",
         ]
         .into_iter()
         .map(String::from),
     );
     args.push(tee);
     args.extend(
-        ["-map", "0:v", "-vf", "fps=1,scale=640:-2", "-q:v", "6", "-update", "1", "-y"]
-            .into_iter()
-            .map(String::from),
+        [
+            "-map",
+            "0:v",
+            "-vf",
+            "fps=1,scale=640:-2",
+            "-q:v",
+            "6",
+            "-update",
+            "1",
+            "-y",
+        ]
+        .into_iter()
+        .map(String::from),
     );
     args.push(ff_path(preview_path));
     args
@@ -224,10 +267,8 @@ pub async fn start_capture(
     let clips_dir = base.join("clips");
     let full_path = base.join("full.ts");
     let preview_path = base.join("preview.jpg");
-    fs::create_dir_all(&chunks_dir)
-        .map_err(|e| format!("create {}: {e}", chunks_dir.display()))?;
-    fs::create_dir_all(&clips_dir)
-        .map_err(|e| format!("create {}: {e}", clips_dir.display()))?;
+    fs::create_dir_all(&chunks_dir).map_err(|e| format!("create {}: {e}", chunks_dir.display()))?;
+    fs::create_dir_all(&clips_dir).map_err(|e| format!("create {}: {e}", clips_dir.display()))?;
 
     // Spawn each candidate and wait briefly for the stream banner. First one that
     // reports a video stream wins; ones that die immediately are skipped.
@@ -444,8 +485,19 @@ pub async fn clip_end(
             Err(e) => Err(e),
             Ok(_) => {
                 let args = [
-                    "-hide_banner", "-f", "concat", "-safe", "0", "-i", list_ff.as_str(),
-                    "-c", "copy", "-movflags", "+faststart", "-y", clip_ff.as_str(),
+                    "-hide_banner",
+                    "-f",
+                    "concat",
+                    "-safe",
+                    "0",
+                    "-i",
+                    list_ff.as_str(),
+                    "-c",
+                    "copy",
+                    "-movflags",
+                    "+faststart",
+                    "-y",
+                    clip_ff.as_str(),
                 ];
                 match run_ffmpeg(&app2, &args).await {
                     Ok(out) if out.status.success() => Ok(()),
@@ -661,7 +713,8 @@ mod tests {
 
     #[test]
     fn parses_device_list_new_header_format() {
-        let stderr = "[dshow] DirectShow video devices (some may be both video and audio devices)\n\
+        let stderr =
+            "[dshow] DirectShow video devices (some may be both video and audio devices)\n\
             [dshow]  \"Integrated Webcam\"\n\
             [dshow]     Alternative name \"@device_pnp_x\"\n\
             [dshow] DirectShow audio devices\n\
@@ -785,7 +838,15 @@ mod tests {
         assert!(String::from_utf8_lossy(&version.stdout).contains("ffmpeg version"));
 
         let listed = std::process::Command::new(&bin)
-            .args(["-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"])
+            .args([
+                "-hide_banner",
+                "-list_devices",
+                "true",
+                "-f",
+                "dshow",
+                "-i",
+                "dummy",
+            ])
             .output()
             .expect("ffmpeg -list_devices should run");
         // May be empty on a box with no camera; we only assert the path works.
